@@ -2,8 +2,8 @@
 
 **Experimental reference runtime for deterministic translation verification, auditability, and evidence-based AI quality assurance.**
 
-> **Current status:** Implementation evidence is **PASS**, but Independent Conformance Closure is **HOLD**.
-> **Formal Closure:** **NOT DECLARED**
+> **Current status:** Implementation evidence is **PASS**, but Independent Conformance Closure is **HOLD**.  
+> **Formal Closure:** **NOT DECLARED**  
 > **Certification:** **Experimental Reference Profile — Not Yet Certified**
 
 ## Why this repository exists
@@ -170,24 +170,27 @@ A known-valid execution was then able to reach:
 ELIGIBLE_FOR_COMPLETION
 COMPLETED
 RTIR-6 present
+```
 
 The frozen Stage 4B release itself remained unchanged.
 
 The required correction remains inside the additive Submitted Translation Verification boundary.
 
-It does not currently require a new Runtime stage.
+It does **not** currently require a new Runtime stage.
 
 For the detailed finding and minimum corrective action, see:
 
-Independent Audit Status
+[Independent Audit Status](docs/audit-status.md)
 
-Why the HOLD matters
+## Why the HOLD matters
+
 A test suite can demonstrate that known expected behaviors work.
 
 It cannot automatically demonstrate that every important authority boundary has been modeled correctly.
 
 In this case:
 
+```text
 Implementation tests:
 PASS
 
@@ -199,6 +202,7 @@ PASS
 
 Independent Closure audit:
 HOLD
+```
 
 The independent audit found a class of behavior that the implementation test contract had not fully closed.
 
@@ -206,6 +210,7 @@ That result is treated as useful engineering evidence rather than something to h
 
 The project therefore preserves the distinction:
 
+```text
 test success
 !=
 implementation assurance
@@ -213,136 +218,169 @@ implementation assurance
 independent conformance
 !=
 Formal Closure
+```
 
-Repository map
-STATUS.md
-Current release, verification, and Closure status.
-PROVENANCE.md
-Authority hierarchy, release identities, and evidence provenance.
-AGENTS.md
-Durable rules for future automated or agentic repository work.
-Architecture Overview
-High-level architectural intent and engineering boundaries.
-Verification History
-Test and regression progression leading to the current state.
-Independent Audit Status
-Current Closure verdict and STV-CLOSURE-AUTH-001.
-Roadmap
-Planned progression toward full source publication and productization.
-Evidence
-Current implementation and independent audit reports.
-Planned evolution
+## Repository map
+
+- [STATUS.md](STATUS.md)  
+  Current release, verification, and Closure status.
+
+- [PROVENANCE.md](PROVENANCE.md)  
+  Authority hierarchy, release identities, and evidence provenance.
+
+- [AGENTS.md](AGENTS.md)  
+  Durable rules for future automated or agentic repository work.
+
+- [Architecture Overview](docs/architecture-overview.md)  
+  High-level architectural intent and engineering boundaries.
+
+- [Verification History](docs/verification-history.md)  
+  Test and regression progression leading to the current state.
+
+- [Independent Audit Status](docs/audit-status.md)  
+  Current Closure verdict and `STV-CLOSURE-AUTH-001`.
+
+- [Roadmap](docs/roadmap.md)  
+  Planned progression toward full source publication and productization.
+
+- [Evidence](evidence/)  
+  Current implementation and independent audit reports.
+
+## Planned evolution
+
 The repository is intended to evolve through the following sequence:
 
+```text
 Engineering Evidence
-↓
+        ↓
 Corrective Implementation
-↓
+        ↓
 Independent Re-audit
-↓
+        ↓
 Formal Closure
-↓
+        ↓
 Full Source + Tests
-↓
+        ↓
 CI + Release Gates
-↓
+        ↓
 API
-↓
+        ↓
 Web UI
-↓
+        ↓
 Playwright E2E
-↓
+        ↓
 Agent Orchestration
+```
 
-Phase 1 — Engineering evidence
+### Phase 1 — Engineering evidence
+
 Current phase.
 
 Focus:
 
-status transparency;
-provenance;
-implementation evidence;
-independent audit evidence;
-explicit Closure conditions.
-Phase 2 — Corrective Closure
+- status transparency;
+- provenance;
+- implementation evidence;
+- independent audit evidence;
+- explicit Closure conditions.
+
+### Phase 2 — Corrective Closure
+
 Planned next engineering step:
 
-correct STV-CLOSURE-AUTH-001;
-add negative authority-root conformance tests;
-rerun extension tests;
-rerun inherited regression tests;
-rerun combined verification;
-reproduce the release from independent roots;
-repeat independent Closure audit.
-Phase 3 — Full engineering repository
+- correct `STV-CLOSURE-AUTH-001`;
+- add negative authority-root conformance tests;
+- rerun extension tests;
+- rerun inherited regression tests;
+- rerun combined verification;
+- reproduce the release from independent roots;
+- repeat independent Closure audit.
+
+### Phase 3 — Full engineering repository
+
 After the release boundary is suitable for broader publication:
 
-complete source tree;
-automated test tree;
-reproducible environment;
-GitHub Actions / CI;
-release gates;
-auditable build and release evidence.
-Phase 4 — Productization
+- complete source tree;
+- automated test tree;
+- reproducible environment;
+- GitHub Actions / CI;
+- release gates;
+- auditable build and release evidence.
+
+### Phase 4 — Productization
+
 After the Runtime contract is sufficiently stable:
 
-API;
-Web UI;
-browser-level Playwright E2E;
-audit-log presentation;
-release-oriented user workflows.
-Phase 5 — Agentic integration
+- API;
+- Web UI;
+- browser-level Playwright E2E;
+- audit-log presentation;
+- release-oriented user workflows.
+
+### Phase 5 — Agentic integration
+
 Later-stage exploration may include:
 
-bounded agent orchestration;
-independent reviewer / auditor agent roles;
-explicit human approval gates;
-preserved authority boundaries;
-auditable agent actions.
-Quality and governance principles
+- bounded agent orchestration;
+- independent reviewer / auditor agent roles;
+- explicit human approval gates;
+- preserved authority boundaries;
+- auditable agent actions.
+
+## Quality and governance principles
+
 The repository follows several explicit engineering principles.
 
-Preserve uncertainty
+### Preserve uncertainty
+
 Unknown, unsupported, ambiguous, or insufficiently evidenced states should not silently become successful verification.
 
-Fail closed
+### Fail closed
+
 Missing or inconsistent mandatory evidence should terminate or hold the relevant operation rather than fabricate confidence.
 
-Preserve provenance
+### Preserve provenance
+
 Evidence should remain attributable to its source, execution, release identity, and authority.
 
-Separate authority from observation
+### Separate authority from observation
+
 A component that produces data does not automatically gain authority to determine PASS, completion, or release status.
 
-Preserve immutable baselines
+### Preserve immutable baselines
+
 Frozen releases must not be silently modified to accommodate later implementation work.
 
-Separate implementation from Closure
+### Separate implementation from Closure
+
 An implementation can pass its test contract while a later independent audit still identifies an unresolved release blocker.
 
-Scope limits
-This repository does not currently claim that Translation OS Runtime is:
+## Scope limits
 
-production-ready;
-certified;
-formally closed;
-fully verified;
-fully secure;
-a general-purpose translation verifier;
-capable of arbitrary unseen-text verification;
-capable of live analysis-provider verification;
-a complete user-facing application;
-ready for unrestricted production deployment.
+This repository does **not** currently claim that Translation OS Runtime is:
+
+- production-ready;
+- certified;
+- formally closed;
+- fully verified;
+- fully secure;
+- a general-purpose translation verifier;
+- capable of arbitrary unseen-text verification;
+- capable of live analysis-provider verification;
+- a complete user-facing application;
+- ready for unrestricted production deployment.
+
 Those claims would require evidence beyond the current release state.
 
-Repository status
+## Repository status
+
 This repository currently represents:
 
-engineering evidence + audit provenance + development status
+**engineering evidence + audit provenance + development status**
 
 rather than:
 
-complete production source + production certification
+**complete production source + production certification**
 
 That distinction is intentional.
 
