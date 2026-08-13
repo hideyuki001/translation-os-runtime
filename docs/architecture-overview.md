@@ -1,5 +1,9 @@
 # Architecture Overview
 
+Translation OS defines the broader conceptual and governance framework.
+
+Translation OS Runtime is the executable reference architecture that translates those principles into deterministic contracts, authority boundaries, evidence artifacts, completion gates, and release/Closure semantics.
+
 Translation OS Runtime is an experimental reference architecture for deterministic and auditable translation verification.
 
 The design separates:
