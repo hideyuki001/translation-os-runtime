@@ -68,11 +68,23 @@ Inspect [the tests](test_public.py) and rerun them locally. They vary labels, sp
 
 The [historical status](STATUS.md), [provenance](PROVENANCE.md), earlier design notes and reports in `evidence/` describe a separate engineering track. Its recorded STV-CLOSURE-AUTH-001 HOLD remains visible. Its counts, release plans and audit conclusions do not describe this demonstration. The Public Edition has its own [tests](test_public.py) and [workflow](.github/workflows/check.yml). No certification or production approval is implied.
 
-## License status
+## License
 
-The proposed license for the Public Edition is [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). This review candidate does not grant a license before owner adoption.
+When published by the project owner under the [Apache License, Version 2.0](LICENSE), the Public Edition may be used for any purpose, including commercial use, modified and redistributed without a license fee, subject to that license. See [NOTICE](NOTICE) for attribution.
 
-The proposed scope covers this README, `app.py`, `verifier.py`, `pairs.json`, `static/`, `docs/screens/`, `requirements.txt`, `test_public.py`, `.github/workflows/check.yml` and `SHA256SUMS` in this edition. It excludes historical records, repository administration files and unpublished work. Dependencies are installed separately under their own terms.
+The grant covers only the following files in this edition, to the extent the contributors hold the relevant rights.
+
+| Material | Files |
+| --- | --- |
+| Verifier and examples | `app.py`, `verifier.py`, `pairs.json` |
+| Web interface | `static/index.html`, `static/app.css`, `static/app.js` |
+| Demonstration images | `docs/screens/K.png`, `docs/screens/L.png`, `docs/screens/Q.png`, `docs/screens/unknown.png` |
+| Tests and setup | `test_public.py`, `requirements.txt`, `.github/workflows/check.yml` |
+| Documentation and checksums | `README.md`, `SHA256SUMS` |
+
+The grant does not extend to the historical reports, earlier design documents, repository administration files, unpublished editions or separate research materials. A checksum entry does not license the referenced file. Dependencies and CI actions are obtained separately under their own terms.
+
+For redistribution, follow Section 4 of the license, including providing a copy of the license, marking modified files and retaining applicable attribution and notice information.
 
 ## Author
 
