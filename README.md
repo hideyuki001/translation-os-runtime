@@ -1,387 +1,81 @@
-# Translation OS Runtime
+# Translation OS Runtime — Public Edition
 
-**Experimental reference runtime for deterministic translation verification, auditability, and evidence-based AI quality assurance.**
+**Powerful generators. Small, deterministic verifiers. Human authority.**
 
-> **Current status:** Implementation evidence is **PASS**, but Independent Conformance Closure is **HOLD**.  
-> **Formal Closure:** **NOT DECLARED**  
-> **Certification:** **Experimental Reference Profile — Not Yet Certified**
+An experimental reference implementation demonstrating evidence-based translation verification, uncertainty preservation, and human decision authority.
 
-## Why this repository exists
+Generation can be complex. Verification should be transparent, reproducible, and independently checkable.
 
-This repository serves as an engineering-evidence and development record for Translation OS Runtime.
+## Try one small change
 
-It is intentionally **not yet the complete source-code repository**. The complete implementation, automated tests, CI, and release evidence will be added or linked after the current Closure blocker is corrected, independently re-audited, and the release is ready for broader publication.
+Keep the source fixed at **The beacon may relight.** Paste each translation in turn. Only eight exact synthetic English–Japanese pairs have manual annotations. The third translation illustrates the boundary.
 
-The project is built around a simple engineering distinction:
+| Translation | Decision | Why |
+| --- | --- | --- |
+| ビーコンは再点灯する可能性がある。 | PASS | Both selected spans express possibility. |
+| ビーコンは再点灯する。 | REJECT | The translation asserts what the source leaves possible. |
+| ビーコンがまた点灯するかもしれません。 | NOT VERIFIED | This plausible wording has no registered annotation. No quality judgment is made. |
 
-> **Passing tests is evidence of implementation behavior. It is not, by itself, proof of system assurance or Formal Closure.**
+For **HOLD**, enter **Mira told Victor that they were lost.** and **ミラはビクターに彼が道に迷ったと伝えた。** The source leaves “they” unresolved. A reviewer must decide whether context supports “彼”. The app does not record a human decision.
 
-## Current verification state
+## Quick start
 
-| Area | Current evidence |
-| --- | ---: |
-| Frozen Stage 4B protected tree | 253 / 253 byte-exact |
-| Corrected Submitted Translation Verification extension | 223 PASS |
-| Inherited Stage 4A | 692 PASS |
-| Inherited Stage 4B | 176 PASS |
-| Inherited total | 868 PASS |
-| Combined frozen + extension | **1091 PASS** |
-| Failure / skip / xfail | 0 / 0 / 0 |
-| Independent Conformance Closure | **HOLD** |
-| Formal Closure | **NOT DECLARED** |
+Use Linux, Git, uv and Python 3.13 or 3.12. For the published edition, clone the main branch below. For local candidate review, substitute the supplied Git bundle path for the URL. Installation may need network access. The verifier runs locally without a provider, model, API key or network service beyond loopback.
 
-The independent audit reproduced a Closure-blocking authority-boundary defect identified as:
-
-`STV-CLOSURE-AUTH-001`
-
-The issue is not a simple failing test.
-
-The public Submitted Translation Verification composition boundary can accept caller-selected frozen and extension Schema roots without first proving that those roots are the exact release-bound authorities.
-
-This means modified but still Schema-valid authority content can become effective verification authority unless the release identity is explicitly validated at the composition boundary.
-
-Therefore:
-
-> **1091 passing tests != Formal Closure**
-
-See:
-
-- [Current Status](STATUS.md)
-- [Independent Audit Status](docs/audit-status.md)
-
-## Engineering focus
-
-Translation OS Runtime explores deterministic and auditable translation-verification infrastructure with emphasis on:
-
-- fail-closed execution;
-- immutable and replayable evidence;
-- explicit authority boundaries;
-- preservation of uncertainty;
-- structured validation rather than opaque quality scoring;
-- bounded repair and review;
-- deterministic provenance and release identity;
-- separation between implementation evidence, audit evidence, and Closure.
-
-The goal is not merely to produce a translation-quality result.
-
-The deeper engineering question is:
-
-> **What evidence must exist before a system is allowed to say that a submitted translation has been verified?**
-
-## Evidence model
-
-The project intentionally separates several kinds of evidence.
-
-### Implementation evidence
-
-Evidence that the implementation behaves as expected under its defined test contract.
-
-Current result:
-
-`PASS`
-
-### Regression evidence
-
-Evidence that additive implementation work did not silently break inherited Runtime behavior.
-
-Current inherited result:
-
-`868 PASS`
-
-### Independent audit evidence
-
-Evidence produced by a separate Closure review rather than by the implementation process itself.
-
-Current result:
-
-`HOLD`
-
-### Formal Closure
-
-A release-level conclusion that can only be declared after all required implementation, integrity, provenance, authority, replay, and independent-audit gates have passed.
-
-Current result:
-
-`NOT DECLARED`
-
-These categories are intentionally not interchangeable.
-
-## Evidence documents
-
-The repository includes the current implementation report and the latest independent Closure report.
-
-- [Submitted Translation Verification Implementation Report](evidence/Translation_OS_Runtime_Submitted_Translation_Verification_Implementation_Report_v0.1.md)
-- [Independent Conformance Closure Report](evidence/Translation_OS_Runtime_Submitted_Translation_Verification_Closure_Report_v0.1.md)
-
-The **Independent Closure Report is the latest authority for current Closure status**.
-
-The Implementation Report remains valid implementation evidence, but it does not override a later independent audit verdict.
-
-## Release identities
-
-### Frozen Stage 4B
-
-Artifact:
-
-`translation-os-runtime-stage4b-v0.1.zip`
-
-SHA-256:
-
-`5201ba91224a8a62dc74b3322b5a32a14a41846fe669d1aa6e5bcf2dc2cb57bb`
-
-Protected release tree:
-
-`253 / 253 byte-exact`
-
-### Corrected Submitted Translation Verification release candidate
-
-Artifact:
-
-`translation-os-runtime-submitted-verification-v0.1.zip`
-
-SHA-256:
-
-`7eccf48e64f4f4e2e9cfab22aac8d66c613825bdb0d7495db31c8b69f3b39cfd`
-
-Observed release properties:
-
-- 141,532 bytes
-- 57 regular files
-- reproducible release evidence available
-- external Implementation Report excluded from the archive
-
-The implementation archives themselves are intentionally **not published in this evidence-only repository at the current stage**.
-
-Their cryptographic identities are recorded so that later source publication and release evidence can be tied back to the audited development history.
-
-## Current Closure blocker
-
-### `STV-CLOSURE-AUTH-001`
-
-**Classification:** `CONFIRMED DEFECT / CLOSURE BLOCKER`
-
-The independent Closure audit found that the public Submitted Verification coordinator accepts caller-selected Runtime and extension roots without first binding those roots to the frozen release authorities.
-
-Modified but meta-valid Schema content was independently accepted.
-
-A known-valid execution was then able to reach:
-
-```text
-ELIGIBLE_FOR_COMPLETION
-COMPLETED
-RTIR-6 present
+```sh
+git clone --branch main https://github.com/hideyuki001/translation-os-runtime.git runtime
+cd runtime
+sha256sum -c SHA256SUMS
+uv venv --python 3.13 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m unittest -v
+.venv/bin/python app.py
 ```
 
-The frozen Stage 4B release itself remained unchanged.
+Open http://127.0.0.1:5000/ in a browser. Paste the exact source and translation above without surrounding spaces or quotation marks. Leave the selectors at their defaults and click **Verify translation**. Compare the displayed findings and expand **Technical evidence** for rule IDs and normalized values. Stop the local development server with Ctrl+C. For Python 3.12 use `3.12` in the venv command in a separate clone.
 
-The required correction remains inside the additive Submitted Translation Verification boundary.
+## What the verifier checks
 
-It does **not** currently require a new Runtime stage.
+1. **Generator–verifier separation.** Submit text from any source. No translation is generated. Exact matching selects the manual spans in [pairs.json](pairs.json). Domain and purpose have no effect.
+2. **Evidence traceability.** [verifier.py](verifier.py) checks the annotation digest and compares values at runtime. The closed vocabulary interprets selected tokens, roles are assigned by hand, and percentages and dates are parsed from the spans. No automatic semantic extraction occurs. Offsets are zero-based Unicode code points with the end excluded. Missing counterparts are explicitly marked.
+3. **Uncertainty preservation.** The modality rule compares possible and asserted readings. A known unresolved pronoun triggers human review. An unsupported pair or failed integrity check causes abstention.
+4. **Human authority.** PASS means no issue within the displayed checks. REJECT indicates a material discrepancy. HOLD requests interpretation. NOT VERIFIED carries no quality decision. People retain final authority over use.
 
-For the detailed finding and minimum corrective action, see:
+| Example | Scoped comparison |
+| --- | --- |
+| K, L | Modality |
+| M, N | Missing and unsupported concepts via set differences |
+| O | Polarity |
+| P | Sender and recipient identities |
+| Q | Unresolved reference and pronoun choice |
+| R | Percentage and calendar date, evaluated separately |
 
-[Independent Audit Status](docs/audit-status.md)
+Each pair exercises only its annotated features. Trusted annotations can be wrong. The digest detects changes to functional data, and cannot establish linguistic truth or authenticate a modified program. Neither general translation accuracy nor production suitability has been established.
 
-## Why the HOLD matters
+## Browser examples
 
-A test suite can demonstrate that known expected behaviors work.
+| K · PASS | L · REJECT |
+| --- | --- |
+| ![Possibility preserved](docs/screens/K.png) | ![Modality rule comparing may and 再点灯する](docs/screens/L.png) |
+| **Q · HOLD** | **Unknown · NOT VERIFIED** |
+| ![Human interpretation required](docs/screens/Q.png) | ![Unregistered pair](docs/screens/unknown.png) |
 
-It cannot automatically demonstrate that every important authority boundary has been modeled correctly.
+## Independent checks
 
-In this case:
+Inspect [the tests](test_public.py) and rerun them locally. They vary labels, spans and values, check missing data and exercise the HTTP boundary. Counterfactuals call the comparator directly. The public endpoint always requires the pinned annotations. CI repeats checksums and tests on both Python versions. Test success, independent technical review and owner authorization are separate decisions.
 
-```text
-Implementation tests:
-PASS
+## Scope and historical records
 
-Regression tests:
-PASS
+The [historical status](STATUS.md), [provenance](PROVENANCE.md), earlier design notes and reports in `evidence/` describe a separate engineering track. Its recorded STV-CLOSURE-AUTH-001 HOLD remains visible. Its counts, release plans and audit conclusions do not describe this demonstration. The Public Edition has its own [tests](test_public.py) and [workflow](.github/workflows/check.yml). No certification or production approval is implied.
 
-Reproducible release:
-PASS
+## License status
 
-Independent Closure audit:
-HOLD
-```
+The proposed license for the Public Edition is [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). This review candidate does not grant a license before owner adoption.
 
-The independent audit found a class of behavior that the implementation test contract had not fully closed.
+The proposed scope covers this README, `app.py`, `verifier.py`, `pairs.json`, `static/`, `docs/screens/`, `requirements.txt`, `test_public.py`, `.github/workflows/check.yml` and `SHA256SUMS` in this edition. It excludes historical records, repository administration files and unpublished work. Dependencies are installed separately under their own terms.
 
-That result is treated as useful engineering evidence rather than something to hide.
+## Author
 
-The project therefore preserves the distinction:
-
-```text
-test success
-!=
-implementation assurance
-!=
-independent conformance
-!=
-Formal Closure
-```
-
-## Repository map
-
-- [STATUS.md](STATUS.md)  
-  Current release, verification, and Closure status.
-
-- [PROVENANCE.md](PROVENANCE.md)  
-  Authority hierarchy, release identities, and evidence provenance.
-
-- [AGENTS.md](AGENTS.md)  
-  Durable rules for future automated or agentic repository work.
-
-- [Architecture Overview](docs/architecture-overview.md)  
-  High-level architectural intent and engineering boundaries.
-
-- [Verification History](docs/verification-history.md)  
-  Test and regression progression leading to the current state.
-
-- [Independent Audit Status](docs/audit-status.md)  
-  Current Closure verdict and `STV-CLOSURE-AUTH-001`.
-
-- [Roadmap](docs/roadmap.md)  
-  Planned progression toward full source publication and productization.
-
-- [Evidence](evidence/)  
-  Current implementation and independent audit reports.
-
-## Planned evolution
-
-The repository is intended to evolve through the following sequence:
-
-```text
-Engineering Evidence
-        ↓
-Corrective Implementation
-        ↓
-Independent Re-audit
-        ↓
-Formal Closure
-        ↓
-Full Source + Tests
-        ↓
-CI + Release Gates
-        ↓
-API
-        ↓
-Web UI
-        ↓
-Playwright E2E
-        ↓
-Agent Orchestration
-```
-
-### Phase 1 — Engineering evidence
-
-Current phase.
-
-Focus:
-
-- status transparency;
-- provenance;
-- implementation evidence;
-- independent audit evidence;
-- explicit Closure conditions.
-
-### Phase 2 — Corrective Closure
-
-Planned next engineering step:
-
-- correct `STV-CLOSURE-AUTH-001`;
-- add negative authority-root conformance tests;
-- rerun extension tests;
-- rerun inherited regression tests;
-- rerun combined verification;
-- reproduce the release from independent roots;
-- repeat independent Closure audit.
-
-### Phase 3 — Full engineering repository
-
-After the release boundary is suitable for broader publication:
-
-- complete source tree;
-- automated test tree;
-- reproducible environment;
-- GitHub Actions / CI;
-- release gates;
-- auditable build and release evidence.
-
-### Phase 4 — Productization
-
-After the Runtime contract is sufficiently stable:
-
-- API;
-- Web UI;
-- browser-level Playwright E2E;
-- audit-log presentation;
-- release-oriented user workflows.
-
-### Phase 5 — Agentic integration
-
-Later-stage exploration may include:
-
-- bounded agent orchestration;
-- independent reviewer / auditor agent roles;
-- explicit human approval gates;
-- preserved authority boundaries;
-- auditable agent actions.
-
-## Quality and governance principles
-
-The repository follows several explicit engineering principles.
-
-### Preserve uncertainty
-
-Unknown, unsupported, ambiguous, or insufficiently evidenced states should not silently become successful verification.
-
-### Fail closed
-
-Missing or inconsistent mandatory evidence should terminate or hold the relevant operation rather than fabricate confidence.
-
-### Preserve provenance
-
-Evidence should remain attributable to its source, execution, release identity, and authority.
-
-### Separate authority from observation
-
-A component that produces data does not automatically gain authority to determine PASS, completion, or release status.
-
-### Preserve immutable baselines
-
-Frozen releases must not be silently modified to accommodate later implementation work.
-
-### Separate implementation from Closure
-
-An implementation can pass its test contract while a later independent audit still identifies an unresolved release blocker.
-
-## Scope limits
-
-This repository does **not** currently claim that Translation OS Runtime is:
-
-- production-ready;
-- certified;
-- formally closed;
-- fully verified;
-- fully secure;
-- a general-purpose translation verifier;
-- capable of arbitrary unseen-text verification;
-- capable of live analysis-provider verification;
-- a complete user-facing application;
-- ready for unrestricted production deployment.
-
-Those claims would require evidence beyond the current release state.
-
-## Repository status
-
-This repository currently represents:
-
-**engineering evidence + audit provenance + development status**
-
-rather than:
-
-**complete production source + production certification**
-
-That distinction is intentional.
-
-The complete implementation repository, or the full implementation tree within this repository, will be added or linked after the relevant Closure and release-preparation conditions have been satisfied.
+Hideyuki Okabe<br>
+Independent AI Evaluation & Translation QA Developer<br>
+GitHub: [hideyuki001](https://github.com/hideyuki001)

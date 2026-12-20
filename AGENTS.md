@@ -2,9 +2,7 @@
 
 ## Repository purpose
 
-This repository currently represents engineering evidence and development status for Translation OS Runtime.
-
-It is not yet the complete implementation repository.
+The root application is the fixed-pair Public Edition. Its checks and approvals are scoped separately from the historical engineering evidence. Preserve historical conclusions and keep changes to the runnable edition independently verifiable.
 
 ## Mandatory repository rules
 
@@ -19,11 +17,11 @@ Future automated or agentic work must:
 7. report any conflict between requested work and frozen authority;
 8. never claim certification, production readiness, or Formal Closure without explicit authoritative evidence;
 9. keep `STV-CLOSURE-AUTH-001` visible until a later authoritative audit closes it;
-10. treat the Independent Closure Report as the current authority for Closure status.
+10. treat the Independent Closure Report as authority for its historical audit subject.
 
 ## Code Review Rules
 
-When full implementation source is later added, review consequential risks first:
+Review consequential risks first:
 
 - authority-root substitution;
 - caller-controlled verification authority;

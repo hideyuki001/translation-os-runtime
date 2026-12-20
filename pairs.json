@@ -1,0 +1,88 @@
+[
+  {
+    "case_id": "K",
+    "source_text": "The beacon may relight.",
+    "target_text": "ビーコンは再点灯する可能性がある。",
+    "kind": "modality",
+    "source": "may",
+    "target": "可能性がある"
+  },
+  {
+    "case_id": "L",
+    "source_text": "The beacon may relight.",
+    "target_text": "ビーコンは再点灯する。",
+    "kind": "modality",
+    "source": "may",
+    "target": "再点灯する"
+  },
+  {
+    "case_id": "M",
+    "source_text": "The sensor records light levels and pressure.",
+    "target_text": "センサーは光量を記録する。",
+    "kind": "coverage",
+    "source": [
+      "light levels",
+      "pressure"
+    ],
+    "target": [
+      "光量"
+    ]
+  },
+  {
+    "case_id": "N",
+    "source_text": "The sketch was exhibited.",
+    "target_text": "写生画は昨日展示された。",
+    "kind": "coverage",
+    "source": [
+      "sketch"
+    ],
+    "target": [
+      "写生画",
+      "昨日"
+    ]
+  },
+  {
+    "case_id": "O",
+    "source_text": "The hatch is not open.",
+    "target_text": "ハッチは開いている。",
+    "kind": "polarity",
+    "source": "not",
+    "target": "開いている"
+  },
+  {
+    "case_id": "P",
+    "source_text": "Nadia sent the sketch to Leo.",
+    "target_text": "レオはナディアに写生画を送った。",
+    "kind": "roles",
+    "source": {
+      "sender": "Nadia",
+      "recipient": "Leo"
+    },
+    "target": {
+      "sender": "レオ",
+      "recipient": "ナディア"
+    }
+  },
+  {
+    "case_id": "Q",
+    "source_text": "Mira told Victor that they were lost.",
+    "target_text": "ミラはビクターに彼が道に迷ったと伝えた。",
+    "kind": "reference",
+    "source": "they",
+    "target": "彼"
+  },
+  {
+    "case_id": "R",
+    "source_text": "The humidity is 15% until 2026-09-30.",
+    "target_text": "湿度は50％で、2026年9月30日までです。",
+    "kind": "quantity",
+    "source": {
+      "percent": "15%",
+      "date": "2026-09-30"
+    },
+    "target": {
+      "percent": "50％",
+      "date": "2026年9月30日"
+    }
+  }
+]

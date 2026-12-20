@@ -1,5 +1,7 @@
 # Verification History
 
+> Historical record for the earlier engineering track. Status, scope and plans below refer to that track. See the [Public Edition README](../README.md) for the runnable demonstration.
+
 Translation OS Runtime has been developed through staged implementation, regression testing, corrective work, and independent audit.
 
 ## Current reproduced totals

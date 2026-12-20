@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Translation OS Runtime — Public Edition</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <p class="eyebrow">English → Japanese</p>
+        <h1>Translation OS Runtime — Public Edition</h1>
+        <p class="lede">Powerful generators. Small, deterministic verifiers. Human authority.</p>
+        <div class="reference-notice" role="note">
+          <strong>Experimental reference implementation.</strong>
+          Rules compare manual annotations for eight exact synthetic pairs. Other pairs return NOT VERIFIED. Domain and purpose are informational. Human decisions are not recorded.
+        </div>
+      </header>
+
+      <section class="workspace" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">Verify a translation</h2>
+        <form id="verification-form" method="post" action="/v1/verifications" autocomplete="off" novalidate>
+          <div class="input-grid">
+            <label>
+              <span>Source text</span>
+              <textarea id="source-text" name="source_text" rows="10" maxlength="10000" required spellcheck="false" placeholder="Enter the English source text"></textarea>
+              <small>English · maximum 10,000 characters</small>
+            </label>
+            <label>
+              <span>Submitted translation</span>
+              <textarea id="target-text" name="target_text" rows="10" maxlength="10000" required spellcheck="false" placeholder="Enter the Japanese translation"></textarea>
+              <small>Japanese · maximum 10,000 characters</small>
+            </label>
+          </div>
+
+          <div class="selector-grid">
+            <label>
+              <span>Domain</span>
+              <select id="domain-id" name="domain_id" required>
+                <option value="general">General</option>
+                <option value="legal">Legal</option>
+                <option value="medical">Medical</option>
+                <option value="technical">Technical</option>
+              </select>
+            </label>
+            <label>
+              <span>Purpose</span>
+              <select id="purpose-id" name="purpose_id">
+                <option value="">Not specified</option>
+                <option value="general">General use</option>
+                <option value="publication">Publication</option>
+                <option value="internal-review">Internal review</option>
+                <option value="regulatory">Regulatory use</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="form-error" class="inline-error" role="alert" hidden></div>
+          <button id="verify-button" type="submit">Verify translation</button>
+          <p class="privacy-note">No intentional persistent retention: submitted text is processed for this request only and is not stored by this reference application.</p>
+        </form>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" aria-atomic="false" hidden>
+        <p class="result-kicker">Decision</p>
+        <h2 id="decision-label"></h2>
+        <p id="decision-summary" class="result-summary"></p>
+        <p id="secondary-summary" class="secondary-summary" hidden></p>
+        <p id="issue-count" class="issue-count" hidden></p>
+        <div id="issues" class="issues"></div>
+        <details id="result-technical" class="technical">
+          <summary>Technical evidence</summary>
+          <pre id="technical-metadata"></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

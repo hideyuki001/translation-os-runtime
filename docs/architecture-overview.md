@@ -1,5 +1,7 @@
 # Architecture Overview
 
+> Historical record for the earlier engineering track. Status, scope and plans below refer to that track. See the [Public Edition README](../README.md) for the runnable demonstration.
+
 Translation OS defines the broader conceptual and governance framework.
 
 Translation OS Runtime is the executable reference architecture that translates those principles into deterministic contracts, authority boundaries, evidence artifacts, completion gates, and release/Closure semantics.

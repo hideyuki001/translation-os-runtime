@@ -1,5 +1,7 @@
 # Provenance and Authority
 
+> Historical record for the earlier engineering track. Status, scope and plans below refer to that track. See the [Public Edition README](README.md) for the runnable demonstration.
+
 This repository separates normative/release authority from implementation evidence and independent audit evidence.
 
 ## Current authority order
