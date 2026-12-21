@@ -8,7 +8,7 @@ Generation can be complex. Verification should be transparent, reproducible, and
 
 ## Relationship to the Translation OS specification
 
-[Translation OS — Language-Agnostic Core](https://github.com/hideyuki001/translation-os) defines the broader [structure-first translation architecture](https://github.com/hideyuki001/translation-os/blob/main/docs/architecture.md) and governance. This Public Edition is a runnable reference for a narrower task: verifying selected features of submitted translations against fixed, manually annotated English–Japanese examples.
+[Translation OS — Language-Agnostic Core](https://github.com/hideyuki001/translation-os) defines the broader [structure-first translation architecture](https://github.com/hideyuki001/translation-os/blob/hideyuki001/docs/architecture.md) and governance. This Public Edition is a runnable reference for a narrower task: verifying selected features of submitted translations against fixed, manually annotated English–Japanese examples.
 
 The demo illustrates evidence traceability, explicit abstention, and the boundary between verifier output and human judgment. It does not implement the full six-phase pipeline, the Core API, or automatic translation or semantic extraction. The tests below apply to this public demo. The separate [historical engineering record](STATUS.md) retains the STV-CLOSURE-AUTH-001 HOLD; neither the historical results nor this demo's tests establish production readiness or Formal Closure.
 
